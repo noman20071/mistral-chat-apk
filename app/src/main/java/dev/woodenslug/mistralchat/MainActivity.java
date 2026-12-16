@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -35,6 +36,13 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
+        // Keep content clear of status/navigation bars (edge-to-edge on SDK 35)
+        webView.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top = insets.getInsets(WindowInsets.Type.statusBars()).top;
+            int bottom = insets.getInsets(WindowInsets.Type.navigationBars()).bottom;
+            v.setPadding(0, top, 0, bottom);
+            return insets;
+        });
         setContentView(webView);
 
         if (savedInstanceState != null) {
